@@ -1167,15 +1167,25 @@ button.x-btn:hover,button.x-btn:active{color:var(--t5)!important}
 
 
 
-/* 요청 반영: 적금 날짜 입력칸 겹침 방지 및 입력 필드 규격 통일 */
-#savingModal .saving-formgrid,
-#savingModal .saving-formgrid .field{min-width:0;max-width:100%}
-#savingModal .saving-formgrid input[type="date"]{
-  display:block;
-  box-sizing:border-box;
-  width:100%;
+/* 요청 반영: 적금 날짜 입력칸을 기간/방식 입력칸처럼 나란히 배치 */
+#savingModal .saving-formgrid{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  column-gap:14px;
+  row-gap:10px;
   min-width:0;
   max-width:100%;
+}
+#savingModal .saving-formgrid .field{
+  min-width:0;
+  max-width:100%;
+  width:100%;
+}
+#savingModal .saving-formgrid input[type="date"]{
+  display:block;
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
   height:40px;
   padding:8px 6px;
   font-size:12px !important;
@@ -1503,7 +1513,6 @@ button.x-btn:hover,button.x-btn:active{color:var(--t5)!important}
   <div class="dialog">
     <div class="dialoghead">
       <h2 id="savingHeading">적금 추가</h2>
-      <button type="button" id="savingCloseBtn" class="ghost small x-btn" aria-label="적금창 닫기" title="닫기" onclick="closeModal('savingModal')">×</button>
     </div>
     <form id="savingForm">
       <input type="hidden" id="savingId">
